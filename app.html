@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE — Fine Jewellery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-glow: rgba(201,168,76,0.4);
+    --glass-bg: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.15);
+    --glass-hover: rgba(255,255,255,0.13);
+    --dark: #0a0a0f;
+    --deep: #0f0f1a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--dark);
+    color: #f0ece4;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 20%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(120,80,200,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+    z-index: -1;
+    animation: bgShift 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgShift {
+    0%   { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.7; transform: scale(1.05); }
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    animation: float 18s ease-in-out infinite;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(201,168,76,0.08); top: -100px; left: -100px; animation-delay: 0s; }
+  .orb2 { width: 300px; height: 300px; background: rgba(150,100,220,0.08); bottom: 100px; right: -50px; animation-delay: -6s; }
+  .orb3 { width: 250px; height: 250px; background: rgba(201,168,76,0.06); top: 50%; left: 50%; animation-delay: -12s; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(30px, -40px) scale(1.05); }
+    66%       { transform: translate(-20px, 30px) scale(0.95); }
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,15,0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(240,236,228,0.7);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 300;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-actions { display: flex; gap: 1.5rem; align-items: center; }
+
+  .nav-icon {
+    background: none;
+    border: none;
+    color: rgba(240,236,228,0.7);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-icon:hover { color: var(--gold); }
+
+  .cart-badge {
+    position: absolute;
+    top: -8px; right: -8px;
+    background: var(--gold);
+    color: #000;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    transition: transform 0.3s;
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 0 2rem;
+  }
+
+  .hero-content { animation: heroReveal 1.2s ease both; }
+
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    animation: heroReveal 1.2s 0.2s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: #f0ece4;
+    margin-bottom: 1.5rem;
+    animation: heroReveal 1.2s 0.4s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    color: rgba(240,236,228,0.55);
+    max-width: 400px;
+    margin: 0 auto 3rem;
+    animation: heroReveal 1.2s 0.6s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    animation: heroReveal 1.2s 0.8s ease both;
+  }
+
+  .btn-primary {
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--gold), #a07830);
+    color: #0a0a0f;
+    border: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-primary:hover::before { left: 100%; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--gold-glow); }
+
+  .btn-ghost {
+    padding: 0.9rem 2.5rem;
+    background: var(--glass-bg);
+    color: var(--gold-light);
+    border: 1px solid var(--glass-border);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    text-decoration: none;
+    display: inline-block;
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-ghost:hover {
+    background: var(--glass-hover);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(240,236,228,0.35);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: heroReveal 1s 1.5s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50%       { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 7rem 4rem; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    color: #f0ece4;
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  /* CATEGORIES */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .cat-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .cat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transition: width 0.5s ease;
+  }
+
+  .cat-card:hover::before { opacity: 1; }
+  .cat-card:hover::after { width: 100%; }
+  .cat-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201,168,76,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(201,168,76,0.08);
+  }
+
+  .cat-icon { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cat-count {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: rgba(240,236,228,0.35);
+    text-transform: uppercase;
+  }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    group: true;
+  }
+
+  .product-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(201,168,76,0.35);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(201,168,76,0.07);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(10,10,15,0.8) 100%);
+  }
+
+  .product-img-bg1 { background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(80,60,120,0.15)); }
+  .product-img-bg2 { background: linear-gradient(135deg, rgba(100,60,180,0.12), rgba(201,168,76,0.1)); }
+  .product-img-bg3 { background: linear-gradient(135deg, rgba(60,120,100,0.12), rgba(201,168,76,0.1)); }
+  .product-img-bg4 { background: linear-gradient(135deg, rgba(180,60,80,0.1), rgba(201,168,76,0.12)); }
+  .product-img-bg5 { background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(60,80,180,0.1)); }
+  .product-img-bg6 { background: linear-gradient(135deg, rgba(60,60,60,0.2), rgba(201,168,76,0.1)); }
+
+  .product-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    background: var(--gold);
+    color: #000;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    font-weight: 500;
+    z-index: 2;
+  }
+
+  .product-actions {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateX(60px) translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 2;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-actions { transform: translateX(0) translateY(-50%); }
+
+  .action-btn {
+    width: 40px; height: 40px;
+    background: rgba(10,10,15,0.8);
+    border: 1px solid var(--glass-border);
+    color: var(--gold-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+  }
+
+  .action-btn:hover {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+    transform: scale(1.1);
+  }
+
+  .product-info { padding: 1.5rem; }
+
+  .product-category {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: #f0ece4;
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .product-material {
+    font-size: 0.72rem;
+    color: rgba(240,236,228,0.4);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+
+  .product-price span {
+    font-size: 0.75rem;
+    color: rgba(240,236,228,0.3);
+    font-family: 'Raleway', sans-serif;
+    text-decoration: line-through;
+    margin-left: 0.5rem;
+  }
+
+  .add-to-cart {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    padding: 0.5rem 1.2rem;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .add-to-cart:hover {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+  }
+
+  /* BANNER STRIP */
+  .banner-strip {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(150,100,200,0.1));
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    overflow: hidden;
+  }
+
+  .banner-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: rgba(240,236,228,0.6);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .banner-item-icon { color: var(--gold); font-size: 1rem; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    padding: 2.5rem;
+    border-radius: 2px;
+    transition: all 0.4s;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 1rem; left: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .testimonial-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+
+  .stars { color: var(--gold); margin-bottom: 1rem; font-size: 0.9rem; }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(240,236,228,0.75);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  /* NEWSLETTER */
+  .newsletter-section {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    margin-top: 2.5rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-right: none;
+    color: #f0ece4;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    outline: none;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+
+  .newsletter-input::placeholder { color: rgba(240,236,228,0.3); }
+  .newsletter-input:focus { border-color: rgba(201,168,76,0.4); background: var(--glass-hover); }
+
+  .newsletter-btn {
+    padding: 1rem 2rem;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+
+  .newsletter-btn:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--glass-border);
+    padding: 4rem 4rem 2rem;
+    background: rgba(5,5,10,0.8);
+    backdrop-filter: blur(10px);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand .logo { display: block; margin-bottom: 1rem; }
+
+  .footer-desc {
+    font-size: 0.78rem;
+    color: rgba(240,236,228,0.4);
+    line-height: 1.8;
+    max-width: 260px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.7rem; }
+  .footer-col ul a {
+    text-decoration: none;
+    color: rgba(240,236,228,0.45);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    color: rgba(240,236,228,0.2);
+    letter-spacing: 0.15em;
+  }
+
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 34px; height: 34px;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(240,236,228,0.4);
+    text-decoration: none;
+    font-size: 0.75rem;
+    transition: all 0.3s;
+    border-radius: 50%;
+  }
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+  }
+  .modal-overlay.active { display: flex; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: rgba(15,15,26,0.95);
+    border: 1px solid rgba(201,168,76,0.3);
+    backdrop-filter: blur(30px);
+    max-width: 600px;
+    width: 90%;
+    padding: 3rem;
+    position: relative;
+    animation: modalSlide 0.4s ease;
+    border-radius: 2px;
+  }
+
+  @keyframes modalSlide {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    background: none;
+    border: none;
+    color: rgba(240,236,228,0.5);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .modal-close:hover { color: var(--gold); }
+
+  .modal-product-icon { font-size: 4rem; text-align: center; margin-bottom: 1.5rem; }
+
+  .modal-category {
+    text-align: center;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: #f0ece4;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-material {
+    text-align: center;
+    color: rgba(240,236,228,0.4);
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-desc {
+    color: rgba(240,236,228,0.6);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+
+  .modal-add {
+    flex: 1;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--gold), #a07830);
+    color: #000;
+    border: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .modal-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px var(--gold-glow);
+  }
+
+  /* NOTIFICATION */
+  .notification {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(15,15,26,0.95);
+    border: 1px solid rgba(201,168,76,0.4);
+    backdrop-filter: blur(20px);
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    z-index: 300;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    border-radius: 2px;
+  }
+
+  .notification.show { transform: translateY(0); opacity: 1; }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: rgba(240,236,228,0.5);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .banner-strip { gap: 2rem; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">LUMI<span>È</span>RE</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#rings">Rings</a></li>
+    <li><a href="#necklaces">Necklaces</a></li>
+    <li><a href="#bracelets">Bracelets</a></li>
+    <li><a href="#about">Story</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" onclick="toggleSearch()">🔍</button>
+    <button class="nav-icon" onclick="showNotification('Saved to wishlist ♡')">♡</button>
+    <button class="nav-icon" style="position:relative;" onclick="showNotification('Cart opened')">
+      🛍
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ New Collection 2025 ✦</p>
+    <h1>Crafted for<br><em>Eternity</em></h1>
+    <p>Exceptional fine jewellery for those who appreciate the extraordinary in every detail</p>
+    <div class="hero-btns">
+      <a href="#collections" class="btn-primary">Explore Collection</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- BANNER STRIP -->
+<div class="banner-strip">
+  <div class="banner-item"><span class="banner-item-icon">✦</span> Free Shipping Worldwide</div>
+  <div class="banner-item"><span class="banner-item-icon">♛</span> Certified Authentic</div>
+  <div class="banner-item"><span class="banner-item-icon">◈</span> Lifetime Warranty</div>
+  <div class="banner-item"><span class="banner-item-icon">✦</span> Complimentary Gift Wrapping</div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="collections">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Browse by Category</p>
+    <h2 class="section-title">Timeless <em>Elegance</em></h2>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card" onclick="filterProducts('rings')">
+      <span class="cat-icon">💍</span>
+      <div class="cat-name">Rings</div>
+      <div class="cat-count">48 Pieces</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('necklaces')">
+      <span class="cat-icon">📿</span>
+      <div class="cat-name">Necklaces</div>
+      <div class="cat-count">36 Pieces</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('earrings')">
+      <span class="cat-icon">✨</span>
+      <div class="cat-name">Earrings</div>
+      <div class="cat-count">62 Pieces</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('bracelets')">
+      <span class="cat-icon">⭕</span>
+      <div class="cat-name">Bracelets</div>
+      <div class="cat-count">29 Pieces</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="necklaces">
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Featured Pieces</p>
+    <h2 class="section-title">The <em>Curated</em> Edit</h2>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter(this, 'all')">All</button>
+    <button class="filter-btn" onclick="setFilter(this, 'rings')">Rings</button>
+    <button class="filter-btn" onclick="setFilter(this, 'necklaces')">Necklaces</button>
+    <button class="filter-btn" onclick="setFilter(this, 'earrings')">Earrings</button>
+    <button class="filter-btn" onclick="setFilter(this, 'bracelets')">Bracelets</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Products rendered by JS -->
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-header">
+    <p class="section-eyebrow">✦ Client Stories</p>
+    <h2 class="section-title">Words of <em>Love</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">The diamond solitaire ring exceeded every expectation. The craftsmanship is absolutely impeccable — my partner was brought to tears.</p>
+      <div class="testimonial-author">— Sophia M., London</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">I've purchased from many luxury houses, but Lumière's attention to detail is unmatched. The gold necklace I received was breathtaking.</p>
+      <div class="testimonial-author">— Isabelle R., Paris</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">The pearl earrings are everything I dreamed of. Elegant, timeless, and packaged beautifully. Worth every penny and more.</p>
+      <div class="testimonial-author">— Amara K., Dubai</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="about" style="padding: 5rem 4rem;">
+  <div class="newsletter-section">
+    <p class="section-eyebrow">✦ Stay Connected</p>
+    <h2 class="section-title">Join the <em>Inner Circle</em></h2>
+    <p style="font-size: 0.8rem; color: rgba(240,236,228,0.45); margin-top: 1rem; letter-spacing: 0.1em; line-height: 1.8;">
+      Receive exclusive access to new collections, private events, and curated stories from our master craftspeople.
+    </p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Your email address" id="emailInput">
+      <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" style="font-size:1.4rem;">LUMI<span style="font-style:italic;color:#c9a84c;">È</span>RE</a>
+      <p class="footer-desc">Fine jewellery crafted with intention, worn with pride. Every piece tells a story of exceptional artisanship and enduring beauty.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#">Diamond Collection</a></li>
+        <li><a href="#">Gold Essentials</a></li>
+        <li><a href="#">Pearl Series</a></li>
+        <li><a href="#">Gemstone Edit</a></li>
+        <li><a href="#">Bridal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Maison</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Craftsmanship</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Client Services</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Bespoke Orders</a></li>
+        <li><a href="#">Care Guide</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Appointments</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Lumière Fine Jewellery. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" class="social-link">𝕏</a>
+      <a href="#" class="social-link">◎</a>
+      <a href="#" class="social-link">𝒊</a>
+      <a href="#" class="social-link">♪</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-product-icon" id="modalIcon"></div>
+    <p class="modal-category" id="modalCategory"></p>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-material" id="modalMaterial"></p>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-footer">
+      <div class="modal-price" id="modalPrice"></div>
+      <button class="modal-add" onclick="addToCartFromModal()">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification"></div>
+
+<script>
+const products = [
+  {
+    id: 1, category: 'rings',
+    icon: '💍', bg: 'product-img-bg1',
+    badge: 'Bestseller',
+    name: 'Solitaire Brilliance Ring',
+    material: '18K White Gold • 1.2ct Diamond',
+    price: '₹2,45,000', oldPrice: '₹2,90,000',
+    desc: 'A timeless solitaire diamond ring, set in luminous 18K white gold with a four-prong setting that allows maximum light to radiate through the stone.'
+  },
+  {
+    id: 2, category: 'necklaces',
+    icon: '✨', bg: 'product-img-bg2',
+    badge: 'New',
+    name: 'Celestial Star Pendant',
+    material: '22K Gold • Sapphire',
+    price: '₹88,500', oldPrice: '',
+    desc: 'A celestial-inspired pendant featuring a hand-set sapphire surrounded by delicate gold detailing, suspended from a fine trace chain.'
+  },
+  {
+    id: 3, category: 'earrings',
+    icon: '🌙', bg: 'product-img-bg3',
+    badge: 'Limited',
+    name: 'Moonrise Drop Earrings',
+    material: '18K Gold • Emerald & Diamonds',
+    price: '₹1,12,000', oldPrice: '₹1,35,000',
+    desc: 'Art deco inspired drop earrings featuring rich emerald stones accented with diamond pave, in a cascading silhouette that catches the light.'
+  },
+  {
+    id: 4, category: 'bracelets',
+    icon: '⭕', bg: 'product-img-bg4',
+    badge: '',
+    name: 'Infinity Link Bracelet',
+    material: '18K Rose Gold • Diamond Pavé',
+    price: '₹1,65,000', oldPrice: '',
+    desc: 'An exquisite bracelet of interlocking links pavé-set with brilliant-cut diamonds in warm rose gold, symbolising unbroken connection.'
+  },
+  {
+    id: 5, category: 'rings',
+    icon: '💫', bg: 'product-img-bg5',
+    badge: 'Sale',
+    name: 'Halo Engagement Ring',
+    material: '18K Gold • 0.8ct Diamond Halo',
+    price: '₹1,98,000', oldPrice: '₹2,40,000',
+    desc: 'A breathtaking halo ring with a central round brilliant diamond encircled by a delicate halo of micro-pavé diamonds for irresistible sparkle.'
+  },
+  {
+    id: 6, category: 'necklaces',
+    icon: '🔮', bg: 'product-img-bg6',
+    badge: '',
+    name: 'Amethyst Reverie Necklace',
+    material: 'Sterling Silver • Amethyst',
+    price: '₹34,500', oldPrice: '',
+    desc: 'A statement necklace featuring a deep violet amethyst bezel-set in brushed sterling silver with a geometric-inspired frame — art meets adornment.'
+  }
+];
+
+let cartCount = 0;
+let currentFilter = 'all';
+let currentProduct = null;
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-img ${p.bg}">
+        <span style="position:relative;z-index:1">${p.icon}</span>
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        <div class="product-actions" onclick="event.stopPropagation()">
+          <button class="action-btn" title="Wishlist" onclick="showNotification('Added to wishlist ♡')">♡</button>
+          <button class="action-btn" title="Quick View" onclick="openModalById(${p.id})">👁</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-material">${p.material}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.price} ${p.oldPrice ? `<span>${p.oldPrice}</span>` : ''}</div>
+          <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('${p.name}')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setFilter(btn, filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = filter;
+  renderProducts(filter);
+}
+
+function filterProducts(cat) {
+  document.getElementById('necklaces').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    const btns = document.querySelectorAll('.filter-btn');
+    btns.forEach(b => {
+      b.classList.remove('active');
+      if (b.textContent.toLowerCase() === cat) b.classList.add('active');
+    });
+    renderProducts(cat);
+  }, 600);
+}
+
+function openModalById(id) { openModal(id); }
+
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  if (!currentProduct) return;
+  document.getElementById('modalIcon').textContent = currentProduct.icon;
+  document.getElementById('modalCategory').textContent = currentProduct.category;
+  document.getElementById('modalTitle').textContent = currentProduct.name;
+  document.getElementById('modalMaterial').textContent = currentProduct.material;
+  document.getElementById('modalDesc').textContent = currentProduct.desc;
+  document.getElementById('modalPrice').textContent = currentProduct.price;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+function closeModalOnBg(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function addToCartFromModal() {
+  if (currentProduct) {
+    addToCart(currentProduct.name);
+    closeModal();
+  }
+}
+
+function addToCart(name) {
+  cartCount++;
+  document.getElementById('cartBadge').textContent = cartCount;
+  showNotification(`✦ "${name}" added to cart`);
+}
+
+function showNotification(msg) {
+  const n = document.getElementById('notification');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+function subscribeNewsletter() {
+  const email = document.getElementById('emailInput').value;
+  if (email && email.includes('@')) {
+    showNotification('✦ Welcome to the Inner Circle');
+    document.getElementById('emailInput').value = '';
+  } else {
+    showNotification('Please enter a valid email address');
+  }
+}
+
+function toggleSearch() {
+  showNotification('Search coming soon...');
+}
+
+// Keyboard close
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Init
+renderProducts();
+</script>
+</body>
+</html>
